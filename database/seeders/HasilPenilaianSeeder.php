@@ -22,7 +22,9 @@ class HasilPenilaianSeeder extends Seeder
         $totalBobot = $kriteriaList->sum('bobot');
 
         if ($kriteriaList->isEmpty() || $totalBobot <= 0) {
-            $this->command?->warn('HasilPenilaianSeeder: Kriteria belum tersedia atau bobot 0.');
+            if ($this->command) {
+                $this->command->warn('HasilPenilaianSeeder: Kriteria belum tersedia atau bobot 0.');
+            }
             return;
         }
 
@@ -91,9 +93,9 @@ class HasilPenilaianSeeder extends Seeder
                 $detail[] = [
                     'kriteria' => $kriteria->nama_kriteria,
                     'bobot' => $kriteria->bobot,
-                    'bobot_normalisasi' => round($bobotNormalized, 4),
+                    'bobot_normalized' => round($bobotNormalized, 4),
                     'nilai' => $nilai->nilai,
-                    'nilai_normalisasi' => round($nilaiNormalized, 4),
+                    'nilai_normalized' => round($nilaiNormalized, 4),
                     'kontribusi' => round($kontribusi, 4),
                 ];
             }

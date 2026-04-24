@@ -20,10 +20,12 @@
         </select>
     </form>
     
+    @if(auth()->user()->role !== 'karyawan')
     <div style="display: flex; gap: 0.5rem;">
         <a href="{{ route('hasil.export.pdf', ['periode' => $periode]) }}" class="btn btn-secondary btn-sm">📄 Export PDF</a>
         <a href="{{ route('hasil.export.excel', ['periode' => $periode]) }}" class="btn btn-secondary btn-sm">📊 Export Excel</a>
     </div>
+    @endif
 </div>
 
 @if($statistik)

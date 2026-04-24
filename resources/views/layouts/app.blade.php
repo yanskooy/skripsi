@@ -402,7 +402,13 @@
                 @if(auth()->user()->role === 'admin')
                 <li><a href="{{ route('pegawai.index') }}" class="{{ request()->routeIs('pegawai.*') ? 'active' : '' }}">👥 Pegawai</a></li>
                 <li><a href="{{ route('kriteria.index') }}" class="{{ request()->routeIs('kriteria.*') ? 'active' : '' }}">📋 Kriteria</a></li>
+                @endif
+
+                @if(in_array(auth()->user()->role, ['admin', 'manager']))
                 <li><a href="{{ route('penilaian.index') }}" class="{{ request()->routeIs('penilaian.*') ? 'active' : '' }}">✍️ Penilaian</a></li>
+                @endif
+
+                @if(auth()->user()->role === 'admin')
                 <li><a href="{{ route('smart.index') }}" class="{{ request()->routeIs('smart.*') ? 'active' : '' }}">🧮 Proses SMART</a></li>
                 @endif
                 

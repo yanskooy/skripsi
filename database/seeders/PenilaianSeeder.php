@@ -21,7 +21,9 @@ class PenilaianSeeder extends Seeder
         $kriteriaList = Kriteria::where('is_active', true)->orderBy('urutan')->get();
 
         if ($pegawaiList->isEmpty() || $kriteriaList->isEmpty()) {
-            $this->command?->warn('PenilaianSeeder: Pastikan pegawai dan kriteria sudah tersedia.');
+            if ($this->command) {
+                $this->command->warn('PenilaianSeeder: Pastikan pegawai dan kriteria sudah tersedia.');
+            }
             return;
         }
 

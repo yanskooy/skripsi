@@ -13,6 +13,7 @@ class Pegawai extends Model
     protected $primaryKey = 'id_pegawai';
 
     protected $fillable = [
+        'user_id',
         'kode_pegawai',
         'nama',
         'jabatan',
@@ -23,6 +24,11 @@ class Pegawai extends Model
         'status_kepegawaian',
         'catatan',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     protected $casts = [
         'tanggal_masuk' => 'date',

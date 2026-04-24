@@ -19,10 +19,18 @@ class HasilController extends Controller
         // Convert periode ke format date untuk query (Y-m-01)
         $periodeDate = Carbon::createFromFormat('Y-m', $periode)->format('Y-m-01');
 
-        $hasilList = HasilPenilaian::where('periode', $periodeDate)
+        $query = HasilPenilaian::where('periode', $periodeDate)
             ->with('pegawai')
-            ->orderBy('ranking', 'asc')
-            ->paginate(10);
+            ->orderBy('ranking', 'asc');
+
+        // Jika karyawan, hanya tampilkan miliknya sendiri
+        if (auth()->user()->role === 'karyawan') {
+            $query->whereHas('pegawai', function($q) {
+                $q->where('email', auth()->user()->email);
+            });
+        }
+
+        $hasilList = $query->paginate(10);
 
         $statistik = SmartService::getStatistik($periode);
 
@@ -53,10 +61,18 @@ class HasilController extends Controller
         // Convert periode ke format date untuk query (Y-m-01)
         $periodeDate = Carbon::createFromFormat('Y-m', $periode)->format('Y-m-01');
 
-        $hasilList = HasilPenilaian::where('periode', $periodeDate)
+        $query = HasilPenilaian::where('periode', $periodeDate)
             ->with('pegawai')
-            ->orderBy('ranking', 'asc')
-            ->get();
+            ->orderBy('ranking', 'asc');
+
+        // Jika karyawan, hanya tampilkan miliknya sendiri
+        if (auth()->user()->role === 'karyawan') {
+            $query->whereHas('pegawai', function($q) {
+                $q->where('email', auth()->user()->email);
+            });
+        }
+
+        $hasilList = $query->get();
 
         $statistik = SmartService::getStatistik($periode);
 
@@ -83,7 +99,7 @@ class HasilController extends Controller
     public function show($id)
     {
         $hasil = HasilPenilaian::with('pegawai')->findOrFail($id);
-        $detailPerhitungan = json_decode($hasil->detail_perhitungan, true);
+        $detailPerhitungan = $hasil->detail_perhitungan;
 
         return view('hasil.show', compact('hasil', 'detailPerhitungan'));
     }
@@ -93,6 +109,10 @@ class HasilController extends Controller
      */
     public function exportPdf(Request $request)
     {
+        if (auth()->user()->role === 'karyawan') {
+            return redirect()->back()->with('error', 'Karyawan tidak diperbolehkan mengekspor laporan.');
+        }
+
         $periode = $request->get('periode', Carbon::now()->format('Y-m'));
         
         // Convert periode ke format date untuk query (Y-m-01)
@@ -115,6 +135,10 @@ class HasilController extends Controller
      */
     public function exportExcel(Request $request)
     {
+        if (auth()->user()->role === 'karyawan') {
+            return redirect()->back()->with('error', 'Karyawan tidak diperbolehkan mengekspor laporan.');
+        }
+
         $periode = $request->get('periode', Carbon::now()->format('Y-m'));
         
         // Convert periode ke format date untuk query (Y-m-01)

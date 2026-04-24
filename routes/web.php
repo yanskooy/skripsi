@@ -53,6 +53,16 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/{id}', [KriteriaController::class, 'destroy'])->name('destroy');
         });
         
+        // Proses SMART
+        Route::prefix('smart')->name('smart.')->group(function () {
+            Route::get('/', [SmartController::class, 'index'])->name('index');
+            Route::post('/process', [SmartController::class, 'process'])->name('process');
+            Route::get('/periode/{periode}', [SmartController::class, 'showPeriode'])->name('periode');
+        });
+    });
+
+    // Admin & Manager routes
+    Route::middleware(['role:admin,manager'])->group(function () {
         // Penilaian Management
         Route::prefix('penilaian')->name('penilaian.')->group(function () {
             Route::get('/', [PenilaianController::class, 'index'])->name('index');
@@ -62,13 +72,6 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{id}', [PenilaianController::class, 'update'])->name('update');
             Route::delete('/{id}', [PenilaianController::class, 'destroy'])->name('destroy');
             Route::get('/pegawai/{id_pegawai}', [PenilaianController::class, 'getByPegawai'])->name('by-pegawai');
-        });
-        
-        // Proses SMART
-        Route::prefix('smart')->name('smart.')->group(function () {
-            Route::get('/', [SmartController::class, 'index'])->name('index');
-            Route::post('/process', [SmartController::class, 'process'])->name('process');
-            Route::get('/periode/{periode}', [SmartController::class, 'showPeriode'])->name('periode');
         });
     });
     

@@ -48,9 +48,9 @@
             <tr>
                 <td><strong>{{ $detail['kriteria'] }}</strong></td>
                 <td>{{ number_format($detail['bobot'], 4) }}</td>
-                <td>{{ number_format($detail['bobot_normalized'], 4) }}</td>
+                <td>{{ number_format($detail['bobot_normalized'] ?? $detail['bobot_normalisasi'] ?? 0, 4) }}</td>
                 <td>{{ number_format($detail['nilai'], 2) }}</td>
-                <td>{{ number_format($detail['nilai_normalized'], 4) }}</td>
+                <td>{{ number_format($detail['nilai_normalized'] ?? $detail['nilai_normalisasi'] ?? 0, 4) }}</td>
                 <td><strong>{{ number_format($detail['kontribusi'], 4) }}</strong></td>
             </tr>
             @endforeach
